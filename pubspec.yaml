@@ -7,7 +7,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # The following defines the version and build number for your application.
 # In iOS, build-name is used as CFBundleShortVersionString while build-number
 # is used as CFBundleVersion.
-version: 3.2.1+55
+version: 3.2.1+54
 
 environment:
   sdk: ^3.10.4
@@ -16,8 +16,8 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to the application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class in the application.
   flutter_riverpod: ^2.6.1
   go_router: ^17.3.0
   dio: ^5.10.0
@@ -69,8 +69,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good practices and maintain consistent style.
+  # The "flutter_lints" package below contains a set of recommended lints.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
   drift_dev: ^2.23.1
@@ -99,7 +98,7 @@ flutter:
     - assets/images/splash_logo.png
 
   fonts:
-    # The smart UI's font (SIL OFL, assets/fonts/OFL.txt), entry screens.
+    # The smart UI's font (SIL OFL), entry screens.
     - family: ReadexPro
       fonts:
         - asset: assets/fonts/ReadexPro-Regular.ttf
