@@ -1,6 +1,7 @@
 name: Import iTaaleem 3.2.2 from client
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - ".github/workflows/import-release-322.yml"
