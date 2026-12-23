@@ -72,7 +72,7 @@ dependencies:
   shelf: ^1.4.2
   shelf_router: ^1.1.4
   flutter_local_notifications: ^22.3.1
-  pdfrx: 2.2.24
+  pdfrx: 2.3.3
   chewie: 1.8.5
   video_player: 2.9.2
   share_plus: ^13.3.1
@@ -165,6 +165,3 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
-# Pin the PDF engine to a Dart 3.10-compatible release.
-dependency_overrides:
-  pdfrx_engine: 0.4.0
