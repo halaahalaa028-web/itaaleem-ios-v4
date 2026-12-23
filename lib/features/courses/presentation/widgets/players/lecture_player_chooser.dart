@@ -27,9 +27,15 @@ class LecturePlayerChooser extends StatefulWidget {
     this.expiresAt,
     this.onRefreshSource,
     this.progressReporter,
+    this.audioUrl,
+    this.onFailure,
   });
 
   final String videoUrl;
+
+  /// External audio track (offline YouTube download stored as separate
+  /// video/audio files) — forwarded to [AdvancedDirectPlayer].
+  final String? audioUrl;
   final Duration startAt;
   final String? thumbnailUrl;
   final Map<String, String> headers;
@@ -49,6 +55,9 @@ class LecturePlayerChooser extends StatefulWidget {
   /// Optional throttled progress reporter — forwarded to
   /// [AdvancedDirectPlayer].
   final ProgressReporter? progressReporter;
+
+  /// Playback failed for good and the error view is shown.
+  final ValueChanged<PlaybackFailure>? onFailure;
 
   @override
   State<LecturePlayerChooser> createState() => _LecturePlayerChooserState();
@@ -118,7 +127,9 @@ class _LecturePlayerChooserState extends State<LecturePlayerChooser> {
         '[LecturePlayerChooser] playback failed ($failure) for $_videoUrl',
       );
     }
-    if (mounted) setState(() => _failure = failure);
+    if (!mounted) return;
+    setState(() => _failure = failure);
+    widget.onFailure?.call(failure);
   }
 
   Future<void> _retry() async {
@@ -153,6 +164,7 @@ class _LecturePlayerChooserState extends State<LecturePlayerChooser> {
       onFullscreenChanged: widget.onFullscreenChanged,
       onError: _onPlayerError,
       progressReporter: widget.progressReporter,
+      audioUrl: widget.audioUrl,
     );
   }
 }
